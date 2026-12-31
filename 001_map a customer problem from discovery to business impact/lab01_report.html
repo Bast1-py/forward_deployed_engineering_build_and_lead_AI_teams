@@ -1,0 +1,122 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Lab 01 · Pilot Review</title><style>
+:root{
+  --bg:#ffffff;--surface:#f5f7fa;--ink:#0b1f33;--mute:#5b6b7b;--line:#dde3e9;
+  --navy:#051c2c;--acc:#2251ff;--acc-soft:#e8edff;--bar:#a9b6c3;
+  --bad:#c0362c;--ok:#0d7a4f;--warn:#b45309;--info:#2251ff;--track:#e8ecf0;
+  --serif:Georgia,'Times New Roman',serif;
+  --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Arial,sans-serif;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0a121a;--surface:#111c27;--ink:#e8eef4;--mute:#93a3b3;--line:#22313f;
+  --navy:#e8eef4;--acc:#7a9bff;--acc-soft:#16223f;--bar:#4a5b6b;
+  --bad:#f97066;--ok:#47cd89;--warn:#fdb022;--info:#84adff;--track:#1f2c39}}
+:root[data-theme="dark"]{
+  --bg:#0a121a;--surface:#111c27;--ink:#e8eef4;--mute:#93a3b3;--line:#22313f;
+  --navy:#e8eef4;--acc:#7a9bff;--acc-soft:#16223f;--bar:#4a5b6b;
+  --bad:#f97066;--ok:#47cd89;--warn:#fdb022;--info:#84adff;--track:#1f2c39}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+main{max-width:960px;margin:0 auto;padding:0 24px 72px}
+b{font-weight:650}
+
+/* top bar */
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0;
+  border-bottom:1px solid var(--line);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.top .brand{color:var(--navy);font-weight:700}
+.top .brand i{display:inline-block;width:8px;height:8px;background:var(--acc);margin-right:8px}
+
+/* title block */
+.hero{padding:44px 0 26px}
+.k{font-size:11px;font-weight:650;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
+h1{font:400 clamp(26px,4.2vw,38px)/1.18 var(--serif);letter-spacing:-.01em;margin:14px 0 18px;color:var(--navy);max-width:22em}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13px;color:var(--mute)}
+.meta b{color:var(--ink)}
+.pill{display:inline-block;padding:3px 10px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  border:1px solid currentColor}
+
+/* sections */
+section{margin-top:56px;break-inside:avoid}
+.sec{display:flex;align-items:baseline;gap:12px;border-top:2px solid var(--navy);padding-top:10px;
+  font-size:11px;font-weight:650;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.sec .n{font:400 15px var(--serif);letter-spacing:0;color:var(--acc)}
+h2{font:400 clamp(20px,2.6vw,25px)/1.3 var(--serif);margin:12px 0 18px;color:var(--navy);max-width:30em}
+p{margin:12px 0;max-width:46em}
+
+/* colors */
+.bad{color:var(--bad)}.ok{color:var(--ok)}.warn{color:var(--warn)}.info{color:var(--info)}
+
+/* KPI cards */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--line);
+  border:1px solid var(--line);margin:8px 0 24px}
+.kpi{background:var(--bg);padding:18px 18px 16px}
+.kpi .l{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:600}
+.kpi .v{font:400 38px/1.1 var(--serif);margin:10px 0 6px;letter-spacing:-.02em}
+.kpi .d{font-size:12px;color:var(--mute)}
+.chip{display:inline-block;padding:1px 8px;margin-right:6px;font-size:11px;font-weight:700;
+  background:color-mix(in srgb,currentColor 12%,transparent)}
+
+/* exec summary */
+ul.es{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+ul.es li{padding:12px 0 12px 18px;border-bottom:1px solid var(--line);position:relative;max-width:none}
+ul.es li::before{content:"";position:absolute;left:0;top:21px;width:7px;height:7px;background:var(--acc)}
+
+/* lifecycle stepper */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;margin:8px 0}
+.step{padding:14px 14px 14px 0;border-top:3px solid var(--line);position:relative}
+.step:first-child{border-top-color:var(--acc)}
+.step .s{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);font-weight:700}
+.step .t{font:400 16px var(--serif);margin:4px 0;text-transform:capitalize}
+.step .o{font-size:12px;color:var(--mute)}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;margin-top:22px}
+.pair > div{background:var(--surface);padding:16px 18px;border-left:3px solid var(--acc)}
+.pair .l{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);font-weight:600}
+.pair .big{font:400 28px var(--serif);margin-top:6px}
+
+/* charts */
+.chart{background:var(--surface);padding:20px 22px 14px;margin:8px 0 6px}
+.chart h3{font-size:13px;font-weight:650;margin:0 0 4px}
+.chart .sub{font-size:12px;color:var(--mute);margin-bottom:26px}
+.row{display:grid;grid-template-columns:120px 1fr 56px;align-items:center;gap:12px;margin:16px 0;font-size:13px}
+.row b{text-align:right;font-variant-numeric:tabular-nums}
+.trk{position:relative;height:22px;background:var(--track)}
+.bar{position:absolute;inset:0 auto 0 0}
+.line{position:absolute;top:-8px;bottom:-8px;width:0;border-left:2px dashed var(--ink)}
+.line i{position:absolute;top:-17px;left:0;transform:translateX(-50%);font:600 10px var(--sans);white-space:nowrap;font-style:normal}
+.src{font-size:11px;color:var(--mute);margin-top:14px;border-top:1px solid var(--line);padding-top:8px}
+
+/* so-what callout */
+.sowhat{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;background:var(--acc-soft);
+  border-left:4px solid var(--acc);padding:14px 18px;margin:18px 0}
+.sowhat .h{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--acc);padding-top:3px;white-space:nowrap}
+.sowhat div:last-child{max-width:none}
+
+/* tables */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:560px}
+th{text-align:left;border-bottom:2px solid var(--navy);padding:8px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+td{border-bottom:1px solid var(--line);padding:11px 8px;vertical-align:top}
+td:first-child{color:var(--mute);font-variant-numeric:tabular-nums}
+
+/* decision */
+.dec{border-left:6px solid currentColor;background:var(--surface);padding:16px 20px;margin:20px 0}
+.dec b{font-size:17px;letter-spacing:.04em}
+.dec ul{color:var(--ink);margin:8px 0 0;padding-left:18px}
+
+details{margin-top:44px;font-size:13px}
+summary{cursor:pointer;color:var(--mute);font-weight:600}
+.foot{margin-top:56px;border-top:1px solid var(--line);padding-top:14px;font-size:11px;color:var(--mute);max-width:52em}
+
+@media(max-width:560px){
+  main{padding:0 18px 56px}
+  .row{grid-template-columns:84px 1fr 48px;gap:8px}
+  .sowhat{grid-template-columns:1fr;gap:4px}
+}
+@media print{
+  :root{--bg:#fff;--surface:#f5f7fa}
+  body{font-size:12px}main{max-width:none;padding:0}
+  section{margin-top:28px}details{display:none}
+  .dec,.chart,.kpi,.sowhat{break-inside:avoid}
+}
+</style></head><body><main><div class="top"><span class="brand"><i></i>Lab 01</span><span>Customer-to-Impact · Pilot Review</span></div><div class="hero"><div class="k">Northstar Insurance · Northstar Claims Assistant - Pilot 1</div><h1>The pilot shows efficiency gains (31% faster) but is not yet safe to scale: repair, then retest</h1><div class="meta"><span>Prepared for <b>VP of Claims Operations</b></span><span><b>320</b> eligible claims</span><span class="pill warn">REPAIR &amp; RETEST</span></div></div><section><div class="sec"><span class="n">01</span>Executive summary</div><h2>Pilot results against targets and guardrail</h2><div class="kpis"><div class="kpi"><div class="l">Avg handling time</div><div class="v warn">12.5 min</div><div class="d"><span class="chip warn">−31%</span>baseline 18 · target ≤ 11</div></div><div class="kpi"><div class="l">Incorrect fast-track</div><div class="v bad">2.4%</div><div class="d"><span class="chip bad">+0.9 pp</span>max 1.5% · baseline 1.2%</div></div><div class="kpi"><div class="l">Pilot sample</div><div class="v ok">320</div><div class="d"><span class="chip ok">sufficient</span>minimum 200</div></div><div class="kpi"><div class="l">System availability</div><div class="v ">99.4%</div><div class="d">pilot window</div></div></div><ul class="es"><li><b>Efficiency:</b> handling time fell 31% (18 → 12.5 minutes), or 79% of the targeted reduction. A gap of 1.5 minutes per claim remains.</li><li><b>Quality:</b> incorrect fast-track rate is 2.4% (60% above the 1.5% limit); manual baseline was 1.2%. The sample is large enough, so this is not statistical noise.</li><li><b>Primary cause:</b> Missing policy endorsements caused unsupported fast-track recommendations.</li><li><b>Decision:</b> Repair &amp; Retest. Fix the issues, then re-run the pilot.</li></ul></section><section><div class="sec"><span class="n">02</span>Context</div><h2>The customer problem and the path to impact</h2><p>Eligible property claims take an average of 18 minutes to assess because the evidence needed for routing decisions is distributed across multiple systems.</p><div class="steps"><div class="step"><div class="s">01</div><div class="t">discover</div><div class="o">Forward Deployed Engineer and Claims Operations Lead</div></div><div class="step"><div class="s">02</div><div class="t">design</div><div class="o">Forward Deployed Architect and Claims Operations Lead</div></div><div class="step"><div class="s">03</div><div class="t">build</div><div class="o">AI Forward Deployed Engineer and Customer Integration Engineer</div></div><div class="step"><div class="s">04</div><div class="t">run</div><div class="o">Technical Deployment Lead and Claims Operations Manager</div></div><div class="step"><div class="s">05</div><div class="t">impact</div><div class="o">VP of Claims Operations</div></div></div><div class="pair"><div><div class="l">Baseline → target</div><div class="big">18 → 11 min</div></div><div><div class="l">Weekly volume</div><div class="big">1,200 claims</div></div></div></section><section><div class="sec"><span class="n">03</span>Finding 1</div><h2>Efficiency: 79% of the handling-time target achieved</h2><div class="chart"><h3>Average handling time per claim</h3><div class="sub">Minutes; dashed line = target</div><div class="row"><span>Baseline</span><div class="trk"><div class="bar" style="width:90.9%;background:var(--bar)"></div><div class="line" style="left:55.6%"><i>target 11</i></div></div><b>18</b></div><div class="row"><span>Pilot</span><div class="trk"><div class="bar" style="width:63.1%;background:var(--warn)"></div></div><b>12.5</b></div><div class="row"><span>Target</span><div class="trk"><div class="bar" style="width:55.6%;background:var(--acc)"></div></div><b>11</b></div><div class="src">Scale 0–20 minutes. Source: lifecycle_map.json, pilot_results.json.</div></div><p>At 1,200 claims per week, saving 5.5 minutes per claim equals roughly 110 adjuster hours per week, versus about 140 hours if the target were met. These figures are calculated from volume and the average difference, not directly measured.</p><div class="sowhat"><div class="h">So what</div><div>The efficiency case is directionally proven, but 1.5 minutes per claim still separates the pilot from its target. Value at stake: ~110 hours per week.</div></div></section><section><div class="sec"><span class="n">04</span>Finding 2</div><h2>Quality: guardrail breached</h2><div class="chart"><h3>Incorrect fast-track rate</h3><div class="sub">Share of claims; dashed line = guardrail limit</div><div class="row"><span>Manual baseline</span><div class="trk"><div class="bar" style="width:40.0%;background:var(--bar)"></div><div class="line" style="left:50.0%"><i>limit 1.5%</i></div></div><b>1.2%</b></div><div class="row"><span>Pilot</span><div class="trk"><div class="bar" style="width:80.0%;background:var(--bad)"></div></div><b>2.4%</b></div><div class="src">Scale 0–3.0%. Source: customer_scenario.json, pilot_results.json.</div></div><p>The pilot logged <b>14 affected claims</b>, while 2.4% × 320 ≈ 8 misrouted claims. The definition of “affected” should be reconciled before the retest.</p><p>A recommendation acceptance rate of 68% means adjusters still reject about 32% of recommendations. Human oversight is working, but trust is not yet complete.</p><div class="sowhat"><div class="h">So what</div><div>Speed gains are not bankable until quality is repaired: scaling now would multiply incorrect fast-track decisions in proportion to volume.</div></div></section><section><div class="sec"><span class="n">05</span>Decision</div><h2>Repair &amp; Retest: Fix the issues, then re-run the pilot.</h2><div class="scroll"><table><tr><th>Criterion</th><th>Threshold</th><th>Actual</th><th>Status</th></tr><tr><td>Sample size</td><td>≥ 200</td><td>320</td><td><b class="ok">Met</b></td></tr><tr><td>Handling time</td><td>≤ 11 min</td><td>12.5 min</td><td><b class="bad">Not met (gap 1.5)</b></td></tr><tr><td>Incorrect fast-track</td><td>≤ 1.5%</td><td>2.4%</td><td><b class="bad">Breached (+0.9 pp)</b></td></tr></table></div><div class="dec warn"><b>⚠ REPAIR &amp; RETEST</b><ul><li>Handling-time target was not met</li><li>Incorrect fast-track guardrail was breached</li></ul></div></section><section><div class="sec"><span class="n">06</span>Next steps</div><h2>Actions, owners, and success evidence</h2><div class="scroll"><table><tr><th>#</th><th>Action (proposed)</th><th>Owner</th><th>Success evidence</th></tr><tr><td>1</td><td>Fix the root cause: Missing policy endorsements caused unsupported fast-track recommendations. Make missing or conflicting evidence a mandatory gate to manual review.</td><td>AI Forward Deployed Engineer and Customer Integration Engineer</td><td>0 fast-track recommendations without a cited policy source on representative test claims</td></tr><tr><td>2</td><td>Analyze the affected claims and reconcile them with the incorrect fast-track rate; identify which evidence sources are not connected.</td><td>Technical Deployment Lead and Claims Operations Manager</td><td>Root cause documented and metric definition agreed</td></tr><tr><td>3</td><td>Re-run the pilot with ≥ 200 claims (30 days after pilot launch); also track the manual-review rate so handling time does not rise.</td><td>VP of Claims Operations</td><td>Handling time ≤ 11 min and incorrect fast-track ≤ 1.5%</td></tr></table></div></section><section><div class="sec"><span class="n">07</span>Risks</div><h2>Risks and trade-offs: what to watch</h2><ul class="es"><li>Every claim routed to manual review raises average handling time; tightening the guardrail may widen the time gap.</li><li>Assumption not yet re-validated in the pilot: The 1,200 weekly claims are eligible for the bounded workflow.</li><li>Assumption not yet re-validated in the pilot: The 18-minute baseline was measured consistently.</li><li>Assumption not yet re-validated in the pilot: Policy and endorsement evidence is available in approved systems.</li><li>Manual review protects claim quality but limits maximum automation.</li><li>Evidence citation may increase latency but improves trust and auditability.</li></ul></section><details><summary>Appendix: data validation (12/12 passed)</summary><div class="scroll"><table><tr><td class="ok">✔</td><td>Required Sections Present</td><td></td></tr><tr><td class="ok">✔</td><td>Lifecycle · discover</td><td></td></tr><tr><td class="ok">✔</td><td>Lifecycle · design</td><td></td></tr><tr><td class="ok">✔</td><td>Lifecycle · build</td><td></td></tr><tr><td class="ok">✔</td><td>Lifecycle · run</td><td></td></tr><tr><td class="ok">✔</td><td>Lifecycle · impact</td><td></td></tr><tr><td class="ok">✔</td><td>Baseline values are numeric</td><td></td></tr><tr><td class="ok">✔</td><td>Target is lower than current</td><td></td></tr><tr><td class="ok">✔</td><td>Target matches customer evidence</td><td></td></tr><tr><td class="ok">✔</td><td>Scope blocks autonomous denial &amp; payment</td><td></td></tr><tr><td class="ok">✔</td><td>Output / Outcome / Impact are Distinct</td><td></td></tr><tr><td class="ok">✔</td><td>Guardrail has a maximum value</td><td></td></tr></table></div></details><div class="foot">Sources: customer_scenario.json, lifecycle_map.json, pilot_results.json. Progress percentages, weekly hours, and estimated misrouted claims are derived calculations. The recommendations section is proposed, not derived from pilot data. Generated by run_lab01.py.</div></main></body></html>

@@ -1,0 +1,248 @@
+{
+  "verdict": "PROCEED",
+  "checks_passed": 26,
+  "checks_total": 26,
+  "checks": [
+    {
+      "area": "Charter",
+      "name": "Field complete: role_id",
+      "passed": true,
+      "detail": "",
+      "blocking": true
+    },
+    {
+      "area": "Charter",
+      "name": "Field complete: role_name",
+      "passed": true,
+      "detail": "",
+      "blocking": true
+    },
+    {
+      "area": "Charter",
+      "name": "Field complete: mission",
+      "passed": true,
+      "detail": "",
+      "blocking": true
+    },
+    {
+      "area": "Charter",
+      "name": "Field complete: primary_customer",
+      "passed": true,
+      "detail": "",
+      "blocking": true
+    },
+    {
+      "area": "Charter",
+      "name": "Field complete: owned_outcomes",
+      "passed": true,
+      "detail": "",
+      "blocking": true
+    },
+    {
+      "area": "Charter",
+      "name": "Field complete: key_activities",
+      "passed": true,
+      "detail": "",
+      "blocking": true
+    },
+    {
+      "area": "Charter",
+      "name": "Field complete: decision_rights",
+      "passed": true,
+      "detail": "",
+      "blocking": true
+    },
+    {
+      "area": "Charter",
+      "name": "Field complete: escalation_paths",
+      "passed": true,
+      "detail": "",
+      "blocking": true
+    },
+    {
+      "area": "Charter",
+      "name": "Field complete: success_metrics",
+      "passed": true,
+      "detail": "",
+      "blocking": true
+    },
+    {
+      "area": "Charter",
+      "name": "Field complete: out_of_scope",
+      "passed": true,
+      "detail": "",
+      "blocking": true
+    },
+    {
+      "area": "Charter",
+      "name": "role_id is fde_lead",
+      "passed": true,
+      "detail": "Found: 'fde_lead'",
+      "blocking": true
+    },
+    {
+      "area": "Charter",
+      "name": "At Least Four Decision Rights",
+      "passed": true,
+      "detail": "Found: 4",
+      "blocking": true
+    },
+    {
+      "area": "Charter",
+      "name": "Human Authority Over Claim Denials and Payment Preserved",
+      "passed": true,
+      "detail": "out_of_scope must exclude approving claim denials and payment",
+      "blocking": true
+    },
+    {
+      "area": "Charter",
+      "name": "Every Success Metric Has Target and Measurement Source",
+      "passed": true,
+      "detail": "",
+      "blocking": true
+    },
+    {
+      "area": "Charter",
+      "name": "human-approval metric is set to 100%",
+      "passed": true,
+      "detail": "Guardrail Metric For Denials and Payments",
+      "blocking": true
+    },
+    {
+      "area": "Charter",
+      "name": "Every Escalation Path Has Triger, Owner and Evidence",
+      "passed": true,
+      "detail": "",
+      "blocking": true
+    },
+    {
+      "area": "RACI",
+      "name": "Headers Match The Required Roles",
+      "passed": true,
+      "detail": "Expected work_item + 7 roles",
+      "blocking": true
+    },
+    {
+      "area": "RACI",
+      "name": "Contains 9 Delivery Decisions",
+      "passed": true,
+      "detail": "Found: 9",
+      "blocking": true
+    },
+    {
+      "area": "RACI",
+      "name": "Work Items are Unique",
+      "passed": true,
+      "detail": "",
+      "blocking": true
+    },
+    {
+      "area": "RACI",
+      "name": "Exactly one Accountable Role per Week Item",
+      "passed": true,
+      "detail": "",
+      "blocking": true
+    },
+    {
+      "area": "RACI",
+      "name": "At Least One Responsible Role per Work Item",
+      "passed": true,
+      "detail": "",
+      "blocking": true
+    },
+    {
+      "area": "RACI",
+      "name": "Only Valid RACI Codes (R, A, C, I)",
+      "passed": true,
+      "detail": "",
+      "blocking": true
+    },
+    {
+      "area": "Governance",
+      "name": "Claims Owner is Accountable For Production go-live",
+      "passed": true,
+      "detail": "Final Production Authorization Stays With The Customer",
+      "blocking": true
+    },
+    {
+      "area": "Governance",
+      "name": "FDE Lead Recommends But is Not Accountable for go-live",
+      "passed": true,
+      "detail": "Charter: 'Recommend go-live; Final Authorization Remains With The Claims Operations Owner'",
+      "blocking": true
+    },
+    {
+      "area": "Governance",
+      "name": "Customer Holds Accountable on Business-outcome Decisions",
+      "passed": true,
+      "detail": "Customer Roles Are Accountable on 5 of 9 items",
+      "blocking": true
+    },
+    {
+      "area": "Governance",
+      "name": "Every Delivery Role is Responsible Somewhere",
+      "passed": true,
+      "detail": "",
+      "blocking": false
+    }
+  ],
+  "insights": [
+    {
+      "title": "Governance Design Passes 26 of 26 checks; verdict is PROCEED",
+      "body": "Charter and RACI are Internally Consistent, With no Blocking Gaps."
+    },
+    {
+      "title": "The Customer is Accountable for 5 of 9 Decisions, Including go-live",
+      "body": "Decision Rights Remain With Northstar Mutual on: Approve discovery exit; Create evaluation dataset; Authorize production go-live; Own adoption and workflow change; Review business outcomes."
+    },
+    {
+      "title": "Accountability is Concentrated: Claims Owner holds 4 of 9 'A' Assignments",
+      "body": "FDE Lead and Claims Owner Share Most Accountability. This Keeps Decision Clear But Makes Both Roles Single Points of Failure; Name Deputies."
+    },
+    {
+      "title": "AI FDE Carries The Heaviest Execution Load (3 of 9 items Responsible)",
+      "body": "Capacity on This Role is The Most Likely Delivery Constraint; Plan Backfill or Sequencing."
+    },
+    {
+      "title": "2 role(s) are Never Responsible: Claims Owner, Adjuster Lead",
+      "body": "Customer-side Roles Hold Accountability Without Execution Ownership. Confirm They Have Capacity to Review and Decide, Not Just to be Consulted."
+    }
+  ],
+  "role_counts": {
+    "fde_lead": {
+      "R": 2,
+      "A": 4,
+      "C": 3
+    },
+    "ai_fde": {
+      "C": 4,
+      "R": 3,
+      "I": 2
+    },
+    "platform_fde": {
+      "I": 5,
+      "C": 3,
+      "R": 1
+    },
+    "security_fde": {
+      "C": 6,
+      "R": 1,
+      "I": 2
+    },
+    "deployment_strategist": {
+      "C": 1,
+      "I": 6,
+      "R": 2
+    },
+    "claims_owner": {
+      "A": 4,
+      "C": 4,
+      "I": 1
+    },
+    "adjuster_lead": {
+      "C": 5,
+      "I": 3,
+      "A": 1
+    }
+  }
+}

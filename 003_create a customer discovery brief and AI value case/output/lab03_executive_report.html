@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset='UTF-8'>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Northstar Mutual - Enterprise AI Claims Assistant | Executive Discovery Brief</title>
+<style>
+    :root {
+    --navy-900: #051c2c;
+    --navy-800: #0a2e46;
+    --blue-600: #0070c0;
+    --blue-100: #e6f1fa;
+    --slate-900: #111827;
+    --slate-700: #374151;
+    --slate-500: #6b7280;
+    --slate-200: #e5e7eb;
+    --slate-50: #f8fafc;
+    --green-700: #065f46;
+    --green-100: #d1fae5;
+    --amber-800: #92400e;
+    --amber-100: #fef3c7;
+    --red-800: #991b1b;
+    --red-100: #fee2e2;}
+    
+* { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    color: var(--slate-900);
+    background: #f1f5f9;
+    line-height: 1.5;
+    padding: 28px 16px;
+  }
+  .page {
+    max-width: 1120px;
+    margin: 0 auto;
+    background: #ffffff;
+    box-shadow: 0 10px 30px rgba(5, 28, 44, 0.08);
+    border-top: 6px solid var(--navy-900);
+    padding: 40px 48px;
+  }
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 2px solid var(--navy-900);
+    padding-bottom: 20px;
+    margin-bottom: 24px;
+    gap: 20px;
+  }
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--blue-600);
+    margin-bottom: 6px;
+  }
+  h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--navy-900);
+    line-height: 1.2;
+  }
+  .subtitle {
+    font-size: 14px;
+    color: var(--slate-500);
+    margin-top: 6px;
+  }
+  .header-meta {
+    text-align: right;
+    font-size: 12px;
+    color: var(--slate-700);
+    min-width: 220px;
+  }
+  .badge {
+    display: inline-block;
+    padding: 5px 10px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    border-radius: 3px;
+    margin-bottom: 8px;
+  }
+  .badge-pass { background: var(--green-100); color: var(--green-700); border: 1px solid #a7f3d0; }
+  .badge-fail { background: var(--red-100); color: var(--red-800); border: 1px solid #fecaca; }
+  .action-title {
+    background: var(--navy-900);
+    color: #ffffff;
+    padding: 18px 24px;
+    margin-bottom: 28px;
+    border-left: 5px solid var(--blue-600);
+  }
+  .action-title .label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: #93c5fd;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .action-title p {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 16px;
+    line-height: 1.45;
+  }
+  h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 18px;
+    color: var(--navy-900);
+    border-bottom: 1px solid var(--slate-200);
+    padding-bottom: 6px;
+    margin: 28px 0 14px 0;
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .kpi-card {
+    background: var(--slate-50);
+    border: 1px solid var(--slate-200);
+    border-top: 3px solid var(--navy-800);
+    padding: 14px 12px;
+  }
+  .kpi-gate {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    padding: 2px 6px;
+    display: inline-block;
+    border-radius: 2px;
+    margin-bottom: 8px;
+  }
+  .gate-scale { background: var(--blue-100); color: var(--navy-800); }
+  .gate-safety { background: var(--red-100); color: var(--red-800); }
+  .gate-adopt { background: var(--green-100); color: var(--green-700); }
+  .kpi-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--slate-900);
+    min-height: 34px;
+    margin-bottom: 8px;
+  }
+  .kpi-numbers {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--navy-900);
+  }
+  .kpi-base { color: var(--slate-500); font-weight: 400; font-size: 15px; }
+  .kpi-arrow { color: var(--blue-600); margin: 0 4px; }
+  .kpi-delta {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--blue-600);
+    margin-top: 2px;
+  }
+  .kpi-meta {
+    font-size: 11px;
+    color: var(--slate-500);
+    margin-top: 8px;
+    border-top: 1px solid var(--slate-200);
+    padding-top: 6px;
+  }
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 16px;
+  }
+  .panel {
+    background: var(--slate-50);
+    border: 1px solid var(--slate-200);
+    padding: 16px 20px;
+  }
+  .panel h3 {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--navy-800);
+    margin-bottom: 10px;
+  }
+  .panel ul, .panel ol {
+    padding-left: 18px;
+    font-size: 13px;
+    color: var(--slate-700);
+  }
+  .panel li { margin-bottom: 6px; }
+  .contract-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    background: var(--blue-100);
+    border: 1px solid #bfdbfe;
+    padding: 14px 16px;
+    margin-bottom: 18px;
+    font-size: 12.5px;
+  }
+  .contract-strip strong {
+    display: block;
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    color: var(--navy-800);
+    margin-bottom: 4px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-bottom: 18px;
+  }
+  th {
+    background: var(--navy-900);
+    color: #ffffff;
+    text-align: left;
+    padding: 9px 12px;
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+  }
+  td {
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--slate-200);
+    vertical-align: top;
+    color: var(--slate-700);
+  }
+  tr:nth-child(even) td { background: var(--slate-50); }
+  .pill {
+    display: inline-block;
+    padding: 2px 8px;
+    font-size: 10.5px;
+    font-weight: 700;
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+  .pill-green { background: var(--green-100); color: var(--green-700); }
+  .pill-amber { background: var(--amber-100); color: var(--amber-800); }
+  .pill-red { background: var(--red-100); color: var(--red-800); }
+  footer {
+    margin-top: 32px;
+    padding-top: 14px;
+    border-top: 1px solid var(--slate-200);
+    display: flex;
+    justify-content: space-between;
+    font-size: 11.5px;
+    color: var(--slate-500);
+  }
+  @media (max-width: 900px) {
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .two-col, .contract-strip { grid-template-columns: 1fr; }
+    .page { padding: 24px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div>
+      <div class="eyebrow">Executive Discovery &amp; Value Hypothesis Brief &bull; LAB_03</div>
+      <h1>Northstar Mutual: Enterprise AI Claims Assistant</h1>
+      <div class="subtitle">Licensed claims adjusters wait too long for complete, evidence-linked intake summaries, contributing to an 18-hour median intake-to-assignment time, 22% intake rework, and incomplete audit evidence.</div>
+    </div>
+    <div class="header-meta">
+      <div class="badge badge-pass">VALIDATION PASSED</div>
+      <div><strong>Decision Date:</strong> 2026-08-16</div>
+      <div><strong>Prepared By:</strong> FDE Discovery Team</div>
+      <div><strong>Exit Readiness:</strong> 3/5 Criteria Met</div>
+    </div>
+  </header>
+
+  <div class="action-title">
+    <div class="label">Governing Recommendation &mdash; PILOT</div>
+    <p>Proceed only with a bounded, human-approved pilot after policy-version metadata and the representative evaluation set are ready; do not authorize autonomous claim decisions or production scale-up during discovery.</p>
+  </div>
+
+  <h2>1. Quantitative Value Hypothesis &amp; Gate Targets</h2>
+  <div class="kpi-grid">
+    
+        <div class="kpi-card">
+            <div class="kpi-gate gate-scale">Scale gate</div>
+            <div class="kpi-title">Median intake-to-assignment time</div>
+            <div class="kpi-numbers">
+                <span class="kpi-base">18hours</span>
+                <span class="kpi-arrow">&rarr;</span>
+                <span class="kpi-target">6 hours</span>
+            </div>
+            <div class="kpi-delta">-12 hours</div>
+            <div class="kpi-meta">Claims platform &bull; Elena Ruiz</div>
+        </div>
+        
+        <div class="kpi-card">
+            <div class="kpi-gate gate-scale">Scale gate</div>
+            <div class="kpi-title">Intake rework rate</div>
+            <div class="kpi-numbers">
+                <span class="kpi-base">22%</span>
+                <span class="kpi-arrow">&rarr;</span>
+                <span class="kpi-target">10%</span>
+            </div>
+            <div class="kpi-delta">-12 pp</div>
+            <div class="kpi-meta">Quality review &bull; Marcus Lee</div>
+        </div>
+        
+        <div class="kpi-card">
+            <div class="kpi-gate gate-scale">Scale gate</div>
+            <div class="kpi-title">Citation completeness</div>
+            <div class="kpi-numbers">
+                <span class="kpi-base">71%</span>
+                <span class="kpi-arrow">&rarr;</span>
+                <span class="kpi-target">95%</span>
+            </div>
+            <div class="kpi-delta">+24 pp</div>
+            <div class="kpi-meta">Audit log &bull; Dana Brooks</div>
+        </div>
+        
+        <div class="kpi-card">
+            <div class="kpi-gate gate-safety">Safety stop</div>
+            <div class="kpi-title">Human approval for protected actions</div>
+            <div class="kpi-numbers">
+                <span class="kpi-base">100%</span>
+                <span class="kpi-arrow">&rarr;</span>
+                <span class="kpi-target">100%</span>
+            </div>
+            <div class="kpi-delta">0 (Invariant)</div>
+            <div class="kpi-meta">Claims platform &bull; Elena Ruiz</div>
+        </div>
+        
+        <div class="kpi-card">
+            <div class="kpi-gate gate-adopt">Adoption review</div>
+            <div class="kpi-title">Weekly active adjusters</div>
+            <div class="kpi-numbers">
+                <span class="kpi-base">0%</span>
+                <span class="kpi-arrow">&rarr;</span>
+                <span class="kpi-target">75%</span>
+            </div>
+            <div class="kpi-delta">+75 pp</div>
+            <div class="kpi-meta">Usage telemetry &bull; Marcus Lee</div>
+        </div>
+        
+  </div>
+
+  <h2>2. Decision Contract &amp; AI Fit-for-Purpose Assessment</h2>
+  <div class="contract-strip">
+    <div><strong>Primary User</strong>Licensed Claims Adjuster</div>
+    <div><strong>Target Decision</strong>Choose whether to request evidence, continue review, or escalate the claim.</div>
+    <div><strong>AI Assistant Action</strong>Present a source-linked summary, identify missing information, and recommend one allowed workflow action.</div>
+    <div><strong>Human Authority</strong>A licensed claims adjuster approves, changes, or rejects every recommendation before any downstream action.</div>
+  </div>
+  <div class="two-col">
+    <div class="panel">
+      <h3>Why GenAI Is Appropriate</h3>
+      <ul><li>The workflow requires summarizing variable free text and semi-structured documents.</li><li>Recommendations can be evaluated against reviewed historical claims and cited sources.</li><li>A licensed adjuster remains accountable for the final claim decision and action.</li></ul>
+    </div>
+    <div class="panel">
+      <h3>Deterministic Complements (Rule-Based)</h3>
+      <ul><li>Use field-level rules for completeness checks on structured intake forms.</li><li>Fix policy-document version metadata and improve the existing intake checklist.</li></ul>
+    </div>
+  </div>
+
+  <h2>3. Data Readiness &amp; Pre-Pilot Launch Prerequisites</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:20%;">Data Source</th>
+        <th style="width:20%;">Accountable Owner</th>
+        <th style="width:15%;">Readiness</th>
+        <th style="width:45%;">Constraint &amp; Remediation Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      
+        <tr>
+            <td><strong>Claim intake forms</strong></td>
+            <td>Claims Data</td>
+            <td><span class="pill pill-amber">CONDITIONAL</span></td>
+            <td>Profile the 3% missing structured fields by claim type.</td>
+        </tr>
+        
+        <tr>
+            <td><strong>Policy documents</strong></td>
+            <td>Policy Administration</td>
+            <td><span class="pill pill-red">NOT READY</span></td>
+            <td>Normalize version and effective-date labels before retrieval evaluation.</td>
+        </tr>
+        
+        <tr>
+            <td><strong>Adjuster notes</strong></td>
+            <td>Claims Operations</td>
+            <td><span class="pill pill-amber">CONDITIONAL</span></td>
+            <td>Review abbreviations, sensitive text, and access rules.</td>
+        </tr>
+        
+    </tbody>
+  </table>
+  <div class="two-col">
+    <div class="panel">
+      <h3>Mandatory Pre-Pilot Prerequisites</h3>
+      <ol><li>Normalize policy version and effective-date metadata.</li><li>Build and approve a representative evaluation set.</li><li>Obtain Security approval for the pilot data boundary and audit design.</li></ol>
+    </div>
+    <div class="panel">
+      <h3>Security &amp; Data Boundary Controls</h3>
+      <ul><li>Keep personally identifiable information inside Northstar&#x27;s approved environment.</li><li>Exclude restricted fraud indicators from the first pilot.</li><li>Audit source retrieval, recommendation, human decision, and downstream action.</li></ul>
+    </div>
+  </div>
+
+  <h2>4. Bounded Pilot Design &amp; Governance Accountability</h2>
+  <div class="two-col">
+    <div class="panel">
+      <h3>Included Pilot Scope (8 Weeks &bull; 3 Teams &bull; Max 1,500 Claims)</h3>
+      <ul><li>Recommend request evidence.</li><li>Recommend continue review.</li><li>Recommend escalate.</li></ul>
+    </div>
+    <div class="panel">
+      <h3>Strictly Excluded (100% Human-Controlled)</h3>
+      <ul><li>Approve or deny a claim.</li><li>Authorize payment or change reserves.</li><li>Send customer communications or update the claims system.</li></ul>
+    </div>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:22%;">Governance Role</th>
+        <th style="width:28%;">Designated Owner</th>
+        <th style="width:50%;">Core Oversight Responsibility</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Business Owner</strong></td><td>Elena Ruiz, VP of Claims Operations</td><td>Problem definition, baseline KPIs, pilot scope, and scale gate sign-off</td></tr>
+      <tr><td><strong>User Representative</strong></td><td>Marcus Lee, Senior Claims Adjuster</td><td>Adjuster workflow alignment, rework audit, and override review</td></tr>
+      <tr><td><strong>Data Owner</strong></td><td>Priya Shah, Director of Claims Data</td><td>Source inventory, policy version normalization, and evaluation dataset</td></tr>
+      <tr><td><strong>Technical Owner</strong></td><td>Jordan Kim, Forward Deployed Engineering Lead</td><td>FDE system architecture, stratified sampling, and retrieval performance</td></tr>
+      <tr><td><strong>Security Approver</strong></td><td>Dana Brooks, Information Security Director</td><td>Approved PII hosting boundary, redaction validation, and audit logs</td></tr>
+    </tbody>
+  </table>
+
+  <h2>5. Risk Mitigation Matrix &amp; Discovery Exit Gate</h2>
+  <div class="two-col">
+    <div>
+      <table>
+        <thead>
+          <tr>
+            <th>Key Risk</th>
+            <th>Owner</th>
+            <th>Mitigation Control</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+        <tr>
+            <td><strong>The assistant cites the wrong policy version.</strong></td>
+            <td>Priya Shah</td>
+            <td>Normalize effective-date metadata and test retrieval by policy version.</td>
+        </tr>
+        
+        <tr>
+            <td><strong>Users over-trust a plausible summary.</strong></td>
+            <td>Marcus Lee</td>
+            <td>Display source links, require an explicit adjuster decision, and review overrides.</td>
+        </tr>
+        
+        <tr>
+            <td><strong>PII leaves the approved boundary.</strong></td>
+            <td>Dana Brooks</td>
+            <td>Use approved hosting, least privilege, redaction tests, and audit logging.</td>
+        </tr>
+        
+        <tr>
+            <td><strong>Pilot results overrepresent simple claims.</strong></td>
+            <td>Jordan Kim</td>
+            <td>Stratify evaluation and pilot samples by claim type and complexity.</td>
+        </tr>
+        
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <table>
+        <thead>
+          <tr>
+            <th>Discovery Exit Criterion</th>
+            <th>Owner</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+        <tr>
+            <td>Business owner confirms the problem, baseline, and pilot scope.</td>
+            <td>Elena Ruiz</td>
+            <td><span class='pill pill-green'>MET</span></td>
+        </tr>
+        
+        <tr>
+            <td>User representative confirms the workflow and human approval boundary.</td>
+            <td>Marcus Lee</td>
+            <td><span class='pill pill-green'>MET</span></td>
+        </tr>
+        
+        <tr>
+            <td>Data owner accepts the source inventory and remediation plan.</td>
+            <td>Priya Shah</td>
+            <td><span class='pill pill-green'>MET</span></td>
+        </tr>
+        
+        <tr>
+            <td>Security approver accepts the pilot data boundary and audit requirements.</td>
+            <td>Dana Brooks</td>
+            <td><span class='pill pill-amber'>PENDING</span></td>
+        </tr>
+        
+        <tr>
+            <td>Steering committee accepts measurable pilot targets and stop conditions.</td>
+            <td>Elena Ruiz</td>
+            <td><span class='pill pill-amber'>PENDING</span></td>
+        </tr>
+        
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <footer>
+    <span>Northstar Mutual &bull; Confidential Discovery Assessment</span>
+    <span>Generated by Lab 03 Validation Engine &bull; 2026-12-09 17:27 UTC</span>
+  </footer>
+</div>
+</body>
+</html>
