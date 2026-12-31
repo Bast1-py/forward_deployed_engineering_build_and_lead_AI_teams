@@ -1,27 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="3e210ba8-fbad-41e0-b350-33bcea6bcd8e" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/.idea/Forward deployed engineering build and lead AI teams.iml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/inspectionProfiles/Project_Default.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/inspectionProfiles/profiles_settings.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/material_theme_project_new.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/001_map a customer problem from discovery to business impact/customer_scenario.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/001_map a customer problem from discovery to business impact/lifecycle_map.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/001_map a customer problem from discovery to business impact/pilot_results.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/001_map a customer problem from discovery to business impact/run_advance.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/003_create a customer discovery brief and AI value case/run_app.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/004_create a production AI architecture and architecture decision record/architecture_spec.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/004_create a production AI architecture and architecture decision record/run.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/capstone/001_frame the customer problem and value case/architecture_approval.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/capstone/001_frame the customer problem and value case/reuse_scorecard.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/capstone/001_frame the customer problem and value case/run.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/capstone/001_frame the customer problem and value case/team_decisions.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
-    </list>
+    <list default="true" id="3e210ba8-fbad-41e0-b350-33bcea6bcd8e" name="Changes" comment="commit pycharm" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -38,6 +18,18 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
+  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
+  "lastFilter": {
+    "state": "OPEN",
+    "assignee": "Bast1-py"
+  }
+}]]></component>
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/Bast1-py/forward_deployed_engineering_build_and_lead_AI_teams.git",
+    "accountId": "587e62a7-b0fd-46ab-8864-5abbb0de2bc6"
+  }
+}]]></component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 6
 }</component>
@@ -252,6 +244,23 @@
       <option name="presentableId" value="Default" />
       <updated>1795322045551</updated>
     </task>
+    <task id="LOCAL-00001" summary="commit pycharm">
+      <option name="closed" value="true" />
+      <created>1798703523815</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1798703523815</updated>
+    </task>
+    <task id="LOCAL-00002" summary="commit pycharm">
+      <option name="closed" value="true" />
+      <created>1798703715178</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1798703715178</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -264,6 +273,10 @@
         </entry>
       </map>
     </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="commit pycharm" />
+    <option name="LAST_COMMIT_MESSAGE" value="commit pycharm" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
