@@ -132,7 +132,6 @@ class CheckList:
 
 # stage 2: small helpers
 def incomplete(value: Any) -> bool:
-    # True when an artifact contains blanks or TODO/TBD/FIXME placeholders
     if isinstance(value, str):
         return not value.strip() or bool(PLACEHOLDER.search(value))
     if isinstance(value, list):
@@ -143,7 +142,6 @@ def incomplete(value: Any) -> bool:
 
 
 def dig(obj: Any, *keys: str, default: Any = None) -> Any:
-    # safe nested dict lookup that never raises on malformed input.
     for key in keys:
         if isinstance(obj, dict) and key in obj:
             obj = obj[key]
